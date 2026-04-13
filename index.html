@@ -1,0 +1,981 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>Syosset Deli &amp; Cafe — Classic New York Deli on Jericho Turnpike</title>
+<meta name="description" content="Syosset Deli & Cafe — breakfast sandwiches, heroes, wraps, salads and catering on Jericho Turnpike. Order online, call (516) 364-8661, or book catering for your next event." />
+<meta name="theme-color" content="#B83526" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&family=Bricolage+Grotesque:wght@700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        display: ['"Archivo Black"', 'system-ui', 'sans-serif'],
+        chunk:   ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
+        sans:    ['"Space Grotesk"', 'system-ui', 'sans-serif']
+      },
+      colors: {
+        brand:   { DEFAULT:'#E63327', 600:'#C8241A', 700:'#9C1C14', 800:'#4A130A' },
+        mustard: { DEFAULT:'#FFC63A', 600:'#E5A822' },
+        cream:   { DEFAULT:'#FFF4DC', 100:'#FFFBEA' },
+        mint:    '#8BD8A0',
+        sky:     '#7FC8F8',
+        ink:     '#1A0E08',
+        muted:   '#5B4034'
+      },
+      boxShadow: {
+        block:  '6px 6px 0 0 #1A0E08',
+        block2: '10px 10px 0 0 #1A0E08',
+        block3: '14px 14px 0 0 #1A0E08'
+      }
+    }
+  }
+}
+</script>
+<style>
+  :root{
+    --brand:#E63327; --brand-700:#9C1C14; --mustard:#FFC63A;
+    --cream:#FFF4DC; --ink:#1A0E08; --mint:#8BD8A0; --sky:#7FC8F8;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Space Grotesk',system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--cream);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{font-family:'Archivo Black',system-ui,sans-serif;letter-spacing:-.01em;line-height:.95}
+  .chunk{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800}
+
+  /* Polka dot pattern bg */
+  .dots{background-image:radial-gradient(#1A0E08 1.5px, transparent 1.5px);background-size:22px 22px}
+  .grid-bg{background-image:linear-gradient(#1A0E08 1px,transparent 1px),linear-gradient(90deg,#1A0E08 1px,transparent 1px);background-size:40px 40px;opacity:.08}
+
+  /* Floating boxy shapes */
+  .shape{position:absolute;border:3px solid var(--ink);pointer-events:none;animation:bounce 6s ease-in-out infinite}
+  .shape.sq{width:80px;height:80px}
+  .shape.circle{border-radius:999px}
+  @keyframes bounce{
+    0%,100%{transform:translateY(0) rotate(0)}
+    50%{transform:translateY(-18px) rotate(6deg)}
+  }
+
+  /* Hero 3D card */
+  .scene{perspective:1600px}
+  .tilt{transform-style:preserve-3d;transition:transform .25s cubic-bezier(.2,.9,.3,1);will-change:transform}
+  .tilt > *{transform:translateZ(30px)}
+  .tilt img{transform:translateZ(50px)}
+
+  /* Marquee */
+  .marquee{display:flex;gap:3rem;animation:scroll 38s linear infinite;white-space:nowrap}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(30px)}
+  .reveal.in{opacity:1;transform:none;transition:all .7s cubic-bezier(.22,.9,.25,1)}
+
+  /* Boxy card */
+  .box{background:#FFFBEA;border:3px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 0 var(--ink);transition:transform .25s ease,box-shadow .25s ease}
+  .box:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 0 var(--ink)}
+  .box-brand{background:var(--brand);color:#FFF4DC;border:3px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 0 var(--ink)}
+  .box-mustard{background:var(--mustard);border:3px solid var(--ink);border-radius:22px;box-shadow:6px 6px 0 0 var(--ink)}
+
+  /* Highlight (replaces italic accent) */
+  .hl{display:inline-block;background:var(--mustard);color:var(--ink);border:3px solid var(--ink);border-radius:14px;box-shadow:6px 6px 0 0 var(--ink);padding:.05em .35em;transform:rotate(-1.5deg);line-height:1}
+  .hl-brand{background:var(--brand);color:#FFF4DC}
+  .hl-mint{background:var(--mint)}
+  .hl-sky{background:var(--sky)}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;gap:.55rem;padding:.95rem 1.55rem;border-radius:14px;font-weight:700;letter-spacing:.01em;cursor:pointer;border:3px solid var(--ink);box-shadow:5px 5px 0 0 var(--ink);transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+  .btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 0 var(--ink)}
+  .btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 0 var(--ink)}
+  .btn-primary{background:var(--brand);color:#FFF4DC}
+  .btn-ghost{background:#FFFBEA;color:var(--ink)}
+  .btn-gold{background:var(--mustard);color:var(--ink)}
+  .btn-mint{background:var(--mint);color:var(--ink)}
+
+  /* Kicker tag */
+  .kicker{display:inline-flex;align-items:center;font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.72rem;color:var(--ink);background:var(--mustard);border:3px solid var(--ink);border-radius:999px;padding:.4rem .9rem;box-shadow:4px 4px 0 0 var(--ink)}
+
+  /* Menu card hover */
+  .menu-card{transition:transform .35s cubic-bezier(.22,.9,.25,1),box-shadow .35s ease}
+  .menu-card:hover{transform:translate(-4px,-4px);box-shadow:12px 12px 0 0 var(--ink)}
+
+  /* Swiper overrides */
+  .swiper-pagination-bullet{background:var(--ink)!important;opacity:.3;border-radius:4px!important}
+  .swiper-pagination-bullet-active{background:var(--brand)!important;opacity:1;width:28px;border-radius:4px;transition:all .3s}
+  .swiper-button-next,.swiper-button-prev{color:var(--ink)!important}
+
+  /* Input */
+  .field{width:100%;padding:.95rem 1.1rem;border-radius:12px;border:3px solid var(--ink);background:#FFFBEA;color:var(--ink);transition:transform .15s ease,box-shadow .15s ease;font-family:'Space Grotesk',sans-serif;font-weight:500}
+  .field:focus{outline:none;box-shadow:4px 4px 0 0 var(--ink);transform:translate(-1px,-1px)}
+
+  /* Preloader */
+  #preload{position:fixed;inset:0;background:var(--brand);z-index:100;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1.2rem;transition:opacity .6s ease,visibility .6s}
+  #preload.done{opacity:0;visibility:hidden}
+  .loader{width:64px;height:64px;border-radius:14px;border:4px solid var(--ink);background:var(--mustard);animation:spin 1.2s cubic-bezier(.6,.3,.4,.7) infinite}
+  @keyframes spin{0%{transform:rotate(0)}50%{transform:rotate(180deg) scale(.8)}100%{transform:rotate(360deg)}}
+
+  /* Scroll hint */
+  .scroll-hint{animation:bob 2.4s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+
+  /* Map card */
+  .map-wrap{border-radius:22px;overflow:hidden;border:4px solid var(--ink);box-shadow:10px 10px 0 0 var(--ink)}
+
+  /* Link underline anim */
+  .ulink{position:relative}
+  .ulink::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:3px;background:var(--brand);transform:scaleX(0);transform-origin:right;transition:transform .3s ease}
+  .ulink:hover::after{transform:scaleX(1);transform-origin:left}
+
+  /* Hero image frame */
+  .frame{border-radius:22px;overflow:hidden;position:relative;border:4px solid var(--ink);box-shadow:10px 10px 0 0 var(--ink);background:#FFFBEA}
+
+  @media (prefers-reduced-motion:reduce){
+    .shape,.marquee,.scroll-hint,.loader{animation:none!important}
+    .reveal{opacity:1;transform:none}
+    .tilt{transition:none}
+  }
+
+  /* ================= MOBILE FIXES (≤1023px) ================= */
+  @media (max-width: 1023px){
+    /* Kill floating decorative shapes — they overlap content on small screens */
+    .shape{display:none!important}
+
+    /* Tighter section padding so content breathes without huge gaps */
+    section{padding-top:4rem!important;padding-bottom:4rem!important}
+    #top{padding-top:7rem!important;padding-bottom:5rem!important;min-height:0!important}
+
+    /* Disable 3D tilt transforms on touch devices — prevents clipped edges */
+    .tilt{transform:none!important}
+    .tilt > *{transform:none!important}
+    .tilt img{transform:none!important}
+    .scene{perspective:none}
+
+    /* Navbar: tighten so logo + CTA fit on small screens */
+    header{top:.75rem;left:.75rem;right:.75rem}
+    header nav{padding-left:.75rem;padding-right:.5rem;padding-top:.5rem;padding-bottom:.5rem}
+    header nav .w-11{width:2.25rem;height:2.25rem;font-size:.75rem}
+    header .btn{padding:.5rem .75rem!important;font-size:.75rem!important;box-shadow:3px 3px 0 0 var(--ink)!important}
+
+    /* HERO: shrink image, stop it from dominating viewport */
+    #top .frame img{height:320px!important}
+    #top h1{font-size:2.5rem!important;line-height:1!important}
+    #top .kicker{font-size:.65rem}
+    #top p{font-size:1rem!important;margin-top:1.25rem!important}
+    #top .btn{padding:.7rem 1rem;font-size:.85rem}
+
+    /* Hero floating badges: pull inside the frame so they don't poke off-screen */
+    #top .box-mustard.absolute,
+    #top .box-brand.absolute{
+      position:static!important;
+      display:inline-flex!important;
+      margin-top:.75rem;
+      margin-right:.5rem;
+    }
+    /* "Open Now" pill: keep visible but inside flow, centered under image */
+    #top .bg-ink.absolute{
+      position:static!important;
+      transform:none!important;
+      display:inline-flex!important;
+      margin-top:1rem!important;
+      padding:.6rem 1rem!important;
+    }
+    #top .scene{margin-top:1.5rem}
+    /* Wrap the badges row neatly under the image */
+    #top .tilt{display:flex;flex-direction:column;align-items:flex-start}
+    #top .tilt .frame{width:100%}
+
+    /* Trust strip: prevent text overflow */
+    #top .grid.grid-cols-3 .font-display{font-size:1.5rem}
+    #top .grid.grid-cols-3 .box{padding:.75rem}
+    #top .grid.grid-cols-3 div[class*="text-["]{font-size:.55rem;line-height:1.1}
+
+    /* Scroll hint collides with hero content on stacked layout — hide */
+    #top > .scroll-hint,
+    #top .scroll-hint{display:none!important}
+
+    /* STORY: the 32+ badge was absolutely positioned and spilled over text */
+    #story .box-mustard.absolute{
+      position:static!important;
+      max-width:100%!important;
+      margin-top:1rem;
+    }
+    #story .frame img{height:340px!important}
+    #story h2{font-size:2rem!important}
+
+    /* MENU / GALLERY heading sizes */
+    #menu h2, #gallery h2, #catering h2, #visit h2{font-size:2rem!important}
+    #menu p, #catering p{font-size:.95rem}
+
+    /* GALLERY slide heights */
+    #gallery .frame{height:280px!important}
+    #gallery .frame img{height:100%}
+
+    /* TESTIMONIALS: shrink oversized padding + text */
+    .reviews-swiper .box{padding:1.75rem!important}
+    .reviews-swiper .chunk{font-size:1.125rem!important;line-height:1.4!important}
+
+    /* CATERING form: avoid cramped padding, ensure inputs fit */
+    #cateringForm{padding:1.5rem!important}
+    #cateringForm h3{font-size:1.25rem}
+    #cateringForm .field{padding:.75rem .9rem;font-size:.95rem}
+
+    /* VISIT map: shorter on mobile */
+    #visit .map-wrap,
+    #visit .map-wrap iframe{min-height:340px!important;height:340px!important}
+    #visit .box{padding:1.25rem!important}
+
+    /* Marquee: smaller text */
+    .marquee{font-size:1.25rem;gap:2rem}
+    .marquee .flex{gap:2rem!important}
+
+    /* Footer CTA headline shrink */
+    footer ~ section h2, section.bg-ink h2{font-size:2.25rem!important}
+
+    /* Generic: any box-shadow offset reduced so shadows don't cause horizontal scroll */
+    .box, .box-brand, .box-mustard, .btn, .frame, .map-wrap, .hl{
+      box-shadow:4px 4px 0 0 var(--ink)!important;
+    }
+  }
+
+  /* Extra-small phones */
+  @media (max-width: 420px){
+    #top h1{font-size:2rem!important}
+    #top .frame img{height:260px!important}
+    #top .grid.grid-cols-3{gap:.5rem}
+    #top .grid.grid-cols-3 .font-display{font-size:1.25rem}
+    .marquee{font-size:1rem}
+    header nav .hidden.sm\:block{display:none!important}
+  }
+</style>
+</head>
+<body class="grain">
+
+<!-- PRELOADER -->
+<div id="preload">
+  <div class="loader"></div>
+  <div class="font-display text-cream text-xl tracking-widest">SYOSSET DELI</div>
+</div>
+
+<!-- FLOATING NAVBAR -->
+<header class="fixed top-4 left-4 right-4 z-50">
+  <nav class="bg-cream-100 border-[3px] border-ink rounded-2xl shadow-block max-w-7xl mx-auto flex items-center justify-between pl-4 pr-3 py-3">
+    <a href="#top" class="flex items-center gap-3 cursor-pointer">
+      <div class="w-11 h-11 rounded-xl bg-brand text-cream flex items-center justify-center font-display text-base border-[3px] border-ink">SD</div>
+      <div class="leading-tight hidden sm:block">
+        <div class="font-display text-sm tracking-[.12em] text-ink">SYOSSET DELI</div>
+        <div class="font-sans font-semibold text-[.65rem] text-muted uppercase tracking-widest -mt-0.5">&amp; cafe</div>
+      </div>
+    </a>
+    <div class="hidden lg:flex items-center gap-8 text-sm font-medium text-ink">
+      <a href="#story"   class="ulink cursor-pointer">Our Story</a>
+      <a href="#menu"    class="ulink cursor-pointer">Menu</a>
+      <a href="#gallery" class="ulink cursor-pointer">Gallery</a>
+      <a href="#catering" class="ulink cursor-pointer">Catering</a>
+      <a href="#visit"   class="ulink cursor-pointer">Visit</a>
+    </div>
+    <div class="flex items-center gap-2">
+      <a href="tel:+15163648661" class="btn btn-ghost !py-2 !px-3.5 !text-sm hidden md:inline-flex" aria-label="Call Syosset Deli">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg>
+        (516) 364-8661
+      </a>
+      <a href="https://www.syossetdelitogo.com/" target="_blank" rel="noopener" class="btn btn-primary !py-2 !px-4 !text-sm">
+        Order Online
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section id="top" class="relative min-h-screen overflow-hidden pt-32 pb-20 bg-cream">
+  <div class="absolute inset-0 dots opacity-[.12]"></div>
+  <div class="shape sq bg-mustard" style="top:18%;left:6%"></div>
+  <div class="shape circle bg-[#8BD8A0]" style="width:60px;height:60px;top:70%;left:4%;animation-delay:-2s"></div>
+  <div class="shape sq bg-[#7FC8F8]" style="width:50px;height:50px;top:12%;right:7%;animation-delay:-4s"></div>
+  <div class="shape circle bg-brand" style="width:90px;height:90px;bottom:8%;right:9%;animation-delay:-3s"></div>
+
+  <div class="relative max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-12 items-center z-10">
+    <!-- Copy -->
+    <div class="lg:col-span-6">
+      <div class="reveal"><span class="kicker">🥪 Jericho Tpke · Since 2015</span></div>
+      <h1 class="reveal mt-7 font-display text-5xl sm:text-6xl lg:text-7xl text-ink uppercase">
+        A Classic
+        <span class="block mt-3"><span class="hl hl-brand">New York Deli</span></span>
+        <span class="block mt-3">Right In Syosset.</span>
+      </h1>
+      <p class="reveal mt-7 text-lg text-muted max-w-xl leading-relaxed font-medium">
+        Piled-high sandwiches, breakfast heroes, hand-tossed salads and catering for every crowd — made to order, six days a week on Jericho Turnpike.
+      </p>
+      <div class="reveal mt-9 flex flex-wrap gap-3">
+        <a href="https://www.syossetdelitogo.com/" target="_blank" rel="noopener" class="btn btn-primary">
+          Order Online
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#catering" class="btn btn-gold">
+          Book Catering
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4zM6 1v3M10 1v3M14 1v3"/></svg>
+        </a>
+        <a href="#menu" class="btn btn-ghost">
+          See the Menu
+        </a>
+      </div>
+
+      <!-- Trust strip -->
+      <div class="reveal mt-12 grid grid-cols-3 gap-4 max-w-lg">
+        <div class="box p-4 text-center">
+          <div class="font-display text-3xl text-brand">11+</div>
+          <div class="text-[.65rem] uppercase font-bold tracking-widest text-muted mt-1">Years</div>
+        </div>
+        <div class="box p-4 text-center">
+          <div class="font-display text-3xl text-brand">100%</div>
+          <div class="text-[.65rem] uppercase font-bold tracking-widest text-muted mt-1">Made To Order</div>
+        </div>
+        <div class="box p-4 text-center">
+          <div class="font-display text-3xl text-brand">7AM</div>
+          <div class="text-[.65rem] uppercase font-bold tracking-widest text-muted mt-1">Open Weekdays</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3D Hero Card -->
+    <div class="lg:col-span-6 scene">
+      <div class="tilt relative">
+        <div class="frame">
+          <img src="assets/mainpic1.jpg" alt="Classic deli sandwich on a wooden board" class="w-full h-[460px] object-cover" />
+        </div>
+
+        <!-- Floating badge 1 -->
+        <div class="box-mustard px-4 py-3 absolute -left-6 top-10 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-cream-100 border-[3px] border-ink flex items-center justify-center text-ink">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20"/></svg>
+          </div>
+          <div>
+            <div class="text-[.65rem] uppercase font-bold tracking-widest text-ink/70">Fresh Daily</div>
+            <div class="font-display text-sm text-ink">Baked In-House</div>
+          </div>
+        </div>
+
+        <!-- Floating badge 2 -->
+        <div class="box-brand px-4 py-3 absolute -right-4 bottom-14 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-mustard border-[3px] border-ink flex items-center justify-center text-ink">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+          </div>
+          <div>
+            <div class="text-[.65rem] uppercase font-bold tracking-widest text-cream/80">Loved By</div>
+            <div class="font-display text-sm text-cream">The Neighborhood</div>
+          </div>
+        </div>
+
+        <!-- Order badge -->
+        <div class="absolute -bottom-8 left-1/2 bg-ink text-cream border-[3px] border-ink rounded-full px-6 py-3 flex items-center gap-3 shadow-block" style="transform:translate(-50%,0) translateZ(90px);z-index:20">
+          <span class="relative flex h-3 w-3">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-mustard opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3 w-3 bg-mustard"></span>
+          </span>
+          <span class="text-xs tracking-widest uppercase font-bold">Open Now · Until 3:30 PM</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="absolute left-1/2 -translate-x-1/2 bottom-6 scroll-hint text-ink text-xs uppercase font-bold tracking-[.25em] flex flex-col items-center gap-2">
+    Scroll
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<section class="bg-ink text-cream py-6 overflow-hidden border-y border-brand-700">
+  <div class="marquee font-display text-2xl sm:text-3xl tracking-[.18em]">
+    <span class="flex items-center gap-12">
+      <span>FRESH HEROES</span><span class="text-mustard">✦</span>
+      <span>BREAKFAST ALL DAY</span><span class="text-mustard">✦</span>
+      <span>HOT PLATTERS</span><span class="text-mustard">✦</span>
+      <span>CATERING</span><span class="text-mustard">✦</span>
+      <span>MADE TO ORDER</span><span class="text-mustard">✦</span>
+      <span>SINCE 2015</span><span class="text-mustard">✦</span>
+    </span>
+    <span class="flex items-center gap-12" aria-hidden="true">
+      <span>FRESH HEROES</span><span class="text-mustard">✦</span>
+      <span>BREAKFAST ALL DAY</span><span class="text-mustard">✦</span>
+      <span>HOT PLATTERS</span><span class="text-mustard">✦</span>
+      <span>CATERING</span><span class="text-mustard">✦</span>
+      <span>MADE TO ORDER</span><span class="text-mustard">✦</span>
+      <span>SINCE 2015</span><span class="text-mustard">✦</span>
+    </span>
+  </div>
+</section>
+
+<!-- STORY -->
+<section id="story" class="relative py-28">
+  <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-14 items-center">
+    <div class="lg:col-span-5 reveal">
+      <div class="relative scene">
+        <div class="tilt frame">
+          <img src="assets/SyossetDeli-banner.jpg" alt="Syosset Deli interior & counter" class="w-full h-[480px] object-cover" />
+        </div>
+        <div class="box-mustard p-5 absolute -right-4 -bottom-6 max-w-[220px]">
+          <div class="font-display text-3xl text-ink leading-none">32+</div>
+          <div class="text-[.65rem] uppercase font-bold tracking-widest text-ink/80 mt-2">Yelp Reviews From Happy Regulars</div>
+        </div>
+      </div>
+    </div>
+    <div class="lg:col-span-7">
+      <div class="reveal"><span class="kicker">Our Story</span></div>
+      <h2 class="reveal mt-5 font-display text-4xl lg:text-5xl text-ink uppercase">
+        A Neighborhood Deli
+        <span class="block mt-3"><span class="hl hl-mint">Built On Tradition.</span></span>
+      </h2>
+      <p class="reveal mt-6 text-lg text-muted leading-relaxed">
+        For over a decade, Syosset Deli &amp; Cafe has been the quiet corner of Jericho Turnpike where regulars order by name and every hero gets piled higher than you'd expect. From 7 AM breakfast rushes to catering trays for the office, we put real ingredients in every order — no shortcuts.
+      </p>
+      <div class="reveal mt-10 grid sm:grid-cols-2 gap-6">
+        <div class="box p-6">
+          <div class="w-11 h-11 rounded-full bg-brand/10 text-brand flex items-center justify-center mb-4">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a5 5 0 0 0-5 5v4H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-3V7a5 5 0 0 0-5-5z"/></svg>
+          </div>
+          <h3 class="font-display text-lg text-ink mb-2">Family Recipes</h3>
+          <p class="text-sm text-muted leading-relaxed">From our grandmother's salad dressing to slow-roasted turkey, classics you grew up on.</p>
+        </div>
+        <div class="box p-6">
+          <div class="w-11 h-11 rounded-full bg-mustard/15 text-mustard-600 flex items-center justify-center mb-4">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h3 class="font-display text-lg text-ink mb-2">Quick &amp; Hot</h3>
+          <p class="text-sm text-muted leading-relaxed">Under-five-minute service on most orders so you're never late for work, practice, or lunch.</p>
+        </div>
+        <div class="box p-6">
+          <div class="w-11 h-11 rounded-full bg-brand/10 text-brand flex items-center justify-center mb-4">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <h3 class="font-display text-lg text-ink mb-2">Local Favorite</h3>
+          <p class="text-sm text-muted leading-relaxed">Trusted caterer for Syosset schools, offices, and families since 2015.</p>
+        </div>
+        <div class="box p-6">
+          <div class="w-11 h-11 rounded-full bg-mustard/15 text-mustard-600 flex items-center justify-center mb-4">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>
+          </div>
+          <h3 class="font-display text-lg text-ink mb-2">Local Delivery</h3>
+          <p class="text-sm text-muted leading-relaxed">Free delivery within 5 miles for orders over $15 — a $3 flat fee otherwise.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="relative py-28 bg-mustard border-y-[4px] border-ink overflow-hidden">
+  <div class="absolute inset-0 dots opacity-20"></div>
+  <div class="relative max-w-7xl mx-auto px-6">
+    <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-14">
+      <div>
+        <div class="reveal"><span class="kicker !bg-cream-100">The Menu</span></div>
+        <h2 class="reveal mt-5 font-display text-4xl lg:text-5xl text-ink uppercase">
+          Made Fresh,
+          <span class="block mt-3"><span class="hl hl-brand">Piled High.</span></span>
+        </h2>
+        <p class="reveal mt-5 text-ink/80 max-w-xl leading-relaxed font-medium">
+          From breakfast sandwiches at 7 AM to catering trays for fifty, here's a taste of what's on the board. Full menu in the link below.
+        </p>
+      </div>
+      <a href="https://www.syossetdelitogo.com/" target="_blank" rel="noopener" class="btn btn-primary self-start">
+        View Full Menu
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <div class="swiper menu-swiper reveal">
+      <div class="swiper-wrapper pb-16">
+        <!-- Card template repeated -->
+        <div class="swiper-slide">
+          <div class="menu-card box !p-0 overflow-hidden cursor-pointer">
+            <div class="aspect-[4/3] overflow-hidden border-b-[3px] border-ink"><img src="assets/all-me37.jpg" alt="Breakfast sandwich" class="w-full h-full object-cover" /></div>
+            <div class="p-6">
+              <div class="flex justify-between items-start mb-2">
+                <h3 class="font-display text-xl text-ink">Breakfast Heroes</h3>
+                <span class="bg-brand text-cream border-[2.5px] border-ink rounded-full px-3 py-0.5 text-xs font-bold uppercase tracking-wider whitespace-nowrap">from $6</span>
+              </div>
+              <p class="text-sm text-muted">Egg, bacon, sausage or pork roll on a kaiser, bagel, or wrap — griddled to order.</p>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="menu-card box !p-0 overflow-hidden cursor-pointer">
+            <div class="aspect-[4/3] overflow-hidden border-b-[3px] border-ink"><img src="assets/all-me38.jpg" alt="Deli sandwich" class="w-full h-full object-cover" /></div>
+            <div class="p-6">
+              <div class="flex justify-between items-start mb-2">
+                <h3 class="font-display text-xl text-ink">Deli Heroes</h3>
+                <span class="bg-brand text-cream border-[2.5px] border-ink rounded-full px-3 py-0.5 text-xs font-bold uppercase tracking-wider whitespace-nowrap">from $10</span>
+              </div>
+              <p class="text-sm text-muted">Turkey, roast beef, pastrami, Italian combo — stacked tall on fresh hero bread.</p>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="menu-card box !p-0 overflow-hidden cursor-pointer">
+            <div class="aspect-[4/3] overflow-hidden border-b-[3px] border-ink"><img src="assets/all-me39.jpg" alt="Wrap" class="w-full h-full object-cover" /></div>
+            <div class="p-6">
+              <div class="flex justify-between items-start mb-2">
+                <h3 class="font-display text-xl text-ink">Wraps &amp; Paninis</h3>
+                <span class="bg-brand text-cream border-[2.5px] border-ink rounded-full px-3 py-0.5 text-xs font-bold uppercase tracking-wider whitespace-nowrap">from $9</span>
+              </div>
+              <p class="text-sm text-muted">Chicken caesar, buffalo, veggie, grilled panini pressed hot and crispy.</p>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="menu-card box !p-0 overflow-hidden cursor-pointer">
+            <div class="aspect-[4/3] overflow-hidden border-b-[3px] border-ink"><img src="assets/all-me40.jpg" alt="Salad bowl" class="w-full h-full object-cover" /></div>
+            <div class="p-6">
+              <div class="flex justify-between items-start mb-2">
+                <h3 class="font-display text-xl text-ink">Salads &amp; Soups</h3>
+                <span class="bg-brand text-cream border-[2.5px] border-ink rounded-full px-3 py-0.5 text-xs font-bold uppercase tracking-wider whitespace-nowrap">from $8</span>
+              </div>
+              <p class="text-sm text-muted">Greek, chef, chopped cobb and a rotating soup du jour — chicken noodle, lentil, more.</p>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="menu-card box !p-0 overflow-hidden cursor-pointer">
+            <div class="aspect-[4/3] overflow-hidden border-b-[3px] border-ink"><img src="assets/all-me41.jpg" alt="Hot platter" class="w-full h-full object-cover" /></div>
+            <div class="p-6">
+              <div class="flex justify-between items-start mb-2">
+                <h3 class="font-display text-xl text-ink">Hot Platters</h3>
+                <span class="bg-brand text-cream border-[2.5px] border-ink rounded-full px-3 py-0.5 text-xs font-bold uppercase tracking-wider whitespace-nowrap">from $12</span>
+              </div>
+              <p class="text-sm text-muted">Chicken parm, eggplant rollatini, meatballs — served with pasta or a side salad.</p>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="menu-card box !p-0 overflow-hidden cursor-pointer">
+            <div class="aspect-[4/3] overflow-hidden border-b-[3px] border-ink"><img src="assets/mainpic1.jpg" alt="Catering tray" class="w-full h-full object-cover" /></div>
+            <div class="p-6">
+              <div class="flex justify-between items-start mb-2">
+                <h3 class="font-display text-xl text-ink">Catering Trays</h3>
+                <span class="bg-brand text-cream border-[2.5px] border-ink rounded-full px-3 py-0.5 text-xs font-bold uppercase tracking-wider whitespace-nowrap">call for quote</span>
+              </div>
+              <p class="text-sm text-muted">Feed 10 to 100+. Sandwich platters, hot trays, breakfast boxes — 24hr notice preferred.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="swiper-pagination !bottom-0"></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="relative py-28 bg-ink text-cream overflow-hidden border-y-[4px] border-ink">
+  <div class="absolute inset-0 grid-bg"></div>
+  <div class="shape sq bg-mustard" style="top:10%;left:8%;width:50px;height:50px"></div>
+  <div class="shape circle bg-brand" style="top:70%;right:10%;width:70px;height:70px;animation-delay:-3s"></div>
+  <div class="relative max-w-7xl mx-auto px-6">
+    <div class="text-center mb-14">
+      <div class="reveal"><span class="kicker">Gallery</span></div>
+      <h2 class="reveal mt-5 font-display text-4xl lg:text-5xl uppercase">
+        A Look Inside
+        <span class="block mt-3"><span class="hl hl-mint">The Counter.</span></span>
+      </h2>
+    </div>
+
+    <div class="swiper gallery-swiper reveal">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide"><div class="frame h-[400px]"><img src="assets/mainpic1.jpg" alt="" class="w-full h-full object-cover"/></div></div>
+        <div class="swiper-slide"><div class="frame h-[400px]"><img src="assets/all-me37.jpg" alt="" class="w-full h-full object-cover"/></div></div>
+        <div class="swiper-slide"><div class="frame h-[400px]"><img src="assets/all-me38.jpg" alt="" class="w-full h-full object-cover"/></div></div>
+        <div class="swiper-slide"><div class="frame h-[400px]"><img src="assets/all-me39.jpg" alt="" class="w-full h-full object-cover"/></div></div>
+        <div class="swiper-slide"><div class="frame h-[400px]"><img src="assets/all-me40.jpg" alt="" class="w-full h-full object-cover"/></div></div>
+        <div class="swiper-slide"><div class="frame h-[400px]"><img src="assets/all-me41.jpg" alt="" class="w-full h-full object-cover"/></div></div>
+        <div class="swiper-slide"><div class="frame h-[400px]"><img src="assets/SyossetDeli-banner.jpg" alt="" class="w-full h-full object-cover"/></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="py-28 bg-cream relative overflow-hidden">
+  <div class="absolute inset-0 dots opacity-[.08]"></div>
+  <div class="relative max-w-6xl mx-auto px-6">
+    <div class="text-center mb-12">
+      <div class="reveal"><span class="kicker">Reviews</span></div>
+      <h2 class="reveal mt-5 font-display text-4xl lg:text-5xl text-ink uppercase">What Regulars <span class="hl hl-sky">Say</span></h2>
+    </div>
+    <div class="swiper reviews-swiper reveal">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <div class="box p-10 max-w-2xl mx-auto text-center">
+            <div class="flex justify-center gap-1 text-mustard mb-5" aria-label="5 stars">
+              <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+              <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+              <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+              <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+              <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+            </div>
+            <p class="chunk text-2xl leading-snug text-ink">"Best deli on Jericho Turnpike. The turkey hero is huge, the guys behind the counter know me by name, and breakfast is in-and-out in under five minutes."</p>
+            <div class="mt-6 font-display text-sm tracking-widest text-muted">— MICHAEL K., SYOSSET</div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="box p-10 max-w-2xl mx-auto text-center">
+            <div class="flex justify-center gap-1 text-mustard mb-5">
+              <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+              <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+              <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+              <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+              <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+            </div>
+            <p class="chunk text-2xl leading-snug text-ink">"We order catering for our office every Friday. The sandwich platters are always perfect, and the guys throw in extra pickles. Team loves them."</p>
+            <div class="mt-6 font-display text-sm tracking-widest text-muted">— SARA D., OFFICE MANAGER</div>
+          </div>
+        </div>
+        <div class="swiper-slide">
+          <div class="box p-10 max-w-2xl mx-auto text-center">
+            <div class="flex justify-center gap-1 text-mustard mb-5">
+              <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+              <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+              <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+              <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+              <svg width="22" height="22" fill="currentColor" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+            </div>
+            <p class="chunk text-2xl leading-snug text-ink">"Classic old-school deli done right. Good prices, huge portions, friendly service. This is what a neighborhood deli should feel like."</p>
+            <div class="mt-6 font-display text-sm tracking-widest text-muted">— DAVID R., REGULAR</div>
+          </div>
+        </div>
+      </div>
+      <div class="swiper-pagination !relative !mt-8"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CATERING LEAD FORM -->
+<section id="catering" class="relative py-28 bg-brand text-cream overflow-hidden border-y-[4px] border-ink">
+  <div class="absolute inset-0 dots opacity-20"></div>
+  <div class="shape sq bg-mustard" style="top:12%;left:6%;width:70px;height:70px"></div>
+  <div class="shape circle bg-[#8BD8A0]" style="top:68%;right:8%;width:80px;height:80px;animation-delay:-2s"></div>
+  <div class="relative max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-14 items-center">
+    <div>
+      <div class="reveal"><span class="kicker">Lead The Lunch</span></div>
+      <h2 class="reveal mt-5 font-display text-4xl lg:text-5xl uppercase">
+        Catering That
+        <span class="block mt-3"><span class="hl hl-mint">Feeds The Room.</span></span>
+      </h2>
+      <p class="reveal mt-6 text-lg leading-relaxed text-cream/95 max-w-xl font-medium">
+        Tell us the headcount, the date, and the vibe. We'll come back within one business day with a custom quote — sandwich platters, hot trays, breakfast boxes, or the works.
+      </p>
+      <ul class="reveal mt-8 space-y-4">
+        <li class="flex items-start gap-3">
+          <div class="w-7 h-7 rounded-full bg-mustard/20 text-mustard flex-shrink-0 flex items-center justify-center mt-0.5">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <span>Parties from 10 to 150+</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <div class="w-7 h-7 rounded-full bg-mustard/20 text-mustard flex-shrink-0 flex items-center justify-center mt-0.5">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <span>Local delivery included within 5 miles</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <div class="w-7 h-7 rounded-full bg-mustard/20 text-mustard flex-shrink-0 flex items-center justify-center mt-0.5">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <span>Veggie, gluten-free, kosher-style options</span>
+        </li>
+      </ul>
+    </div>
+
+    <form id="cateringForm" class="reveal box p-8" novalidate>
+      <h3 class="font-display text-2xl text-ink mb-1 uppercase">Get A Catering Quote</h3>
+      <p class="text-sm text-muted font-medium mb-6">We'll respond within one business day.</p>
+      <div class="grid gap-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="cname" class="text-xs uppercase tracking-widest text-muted mb-1 block">Name</label>
+            <input id="cname" name="name" type="text" required class="field" placeholder="Jane Doe" />
+          </div>
+          <div>
+            <label for="cphone" class="text-xs uppercase tracking-widest text-muted mb-1 block">Phone</label>
+            <input id="cphone" name="phone" type="tel" required class="field" placeholder="(516) 555-0123" />
+          </div>
+        </div>
+        <div>
+          <label for="cemail" class="text-xs uppercase tracking-widest text-muted mb-1 block">Email</label>
+          <input id="cemail" name="email" type="email" required class="field" placeholder="jane@company.com" />
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="cdate" class="text-xs uppercase tracking-widest text-muted mb-1 block">Event Date</label>
+            <input id="cdate" name="date" type="date" required class="field" />
+          </div>
+          <div>
+            <label for="cguests" class="text-xs uppercase tracking-widest text-muted mb-1 block">Guests</label>
+            <input id="cguests" name="guests" type="number" min="1" required class="field" placeholder="25" />
+          </div>
+        </div>
+        <div>
+          <label for="cdetails" class="text-xs uppercase tracking-widest text-muted mb-1 block">Details</label>
+          <textarea id="cdetails" name="details" rows="4" class="field" placeholder="Tell us what you're thinking — breakfast, lunch, hot trays, allergies, delivery time…"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary justify-center w-full !py-4">
+          Send My Inquiry
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </button>
+        <p class="text-xs text-muted text-center">or call <a href="tel:+15163648661" class="text-brand font-bold">(516) 364-8661</a></p>
+      </div>
+      <div id="formOk" class="hidden mt-5 rounded-xl bg-mustard/20 border border-mustard/40 text-ink p-4 text-sm">
+        ✓ Thanks! We got your inquiry. We'll be in touch within one business day.
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- VISIT / HOURS / MAP -->
+<section id="visit" class="relative py-28">
+  <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-10">
+    <div class="lg:col-span-5">
+      <div class="reveal"><span class="kicker">Visit Us</span></div>
+      <h2 class="reveal mt-5 font-display text-4xl lg:text-5xl text-ink uppercase">
+        Stop By
+        <span class="block mt-3"><span class="hl hl-brand">Any Weekday.</span></span>
+      </h2>
+      <p class="reveal mt-6 text-muted leading-relaxed font-medium">
+        You'll find us on Jericho Turnpike, just past the corner. Plenty of parking, quick counter service.
+      </p>
+
+      <div class="reveal mt-8 box p-6">
+        <div class="flex items-start gap-4">
+          <div class="w-11 h-11 rounded-full bg-brand/10 text-brand flex items-center justify-center flex-shrink-0">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="font-display text-lg text-ink">Address</div>
+            <div class="text-muted">6800 Jericho Turnpike<br/>Syosset, NY 11791</div>
+            <a href="https://www.google.com/maps/place/Syosset+Deli/@40.8055865,-73.520768,17z" target="_blank" rel="noopener" class="ulink inline-block mt-2 text-brand font-semibold text-sm">Get Directions →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal mt-5 box p-6">
+        <div class="flex items-start gap-4">
+          <div class="w-11 h-11 rounded-full bg-mustard/15 text-mustard-600 flex items-center justify-center flex-shrink-0">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.9.72 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.35 1.85.59 2.81.72A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div>
+            <div class="font-display text-lg text-ink">Call Us</div>
+            <a href="tel:+15163648661" class="text-muted hover:text-brand block">(516) 364-8661</a>
+            <a href="mailto:syossetdelicafe@gmail.com" class="text-muted hover:text-brand block">syossetdelicafe@gmail.com</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal mt-5 box p-6">
+        <div class="flex items-start gap-4">
+          <div class="w-11 h-11 rounded-full bg-brand/10 text-brand flex items-center justify-center flex-shrink-0">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <div class="flex-1">
+            <div class="font-display text-lg text-ink mb-3">Deli Hours</div>
+            <div class="grid grid-cols-2 gap-y-1 text-sm">
+              <span class="text-muted">Monday</span><span class="text-ink font-semibold text-right">7:00 AM – 3:30 PM</span>
+              <span class="text-muted">Tuesday</span><span class="text-ink font-semibold text-right">7:00 AM – 3:30 PM</span>
+              <span class="text-muted">Wednesday</span><span class="text-ink font-semibold text-right">7:00 AM – 3:30 PM</span>
+              <span class="text-muted">Thursday</span><span class="text-ink font-semibold text-right">7:00 AM – 3:30 PM</span>
+              <span class="text-muted">Friday</span><span class="text-ink font-semibold text-right">7:00 AM – 3:30 PM</span>
+              <span class="text-muted">Saturday</span><span class="text-brand font-semibold text-right">Closed</span>
+              <span class="text-muted">Sunday</span><span class="text-brand font-semibold text-right">Closed</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7 reveal">
+      <div class="map-wrap h-full min-h-[520px]">
+        <iframe
+          title="Syosset Deli map"
+          src="https://www.google.com/maps?q=6800+Jericho+Turnpike,+Syosset,+NY+11791&output=embed"
+          width="100%" height="100%" style="border:0;min-height:520px"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER CTA -->
+<section class="relative py-20 bg-ink text-cream overflow-hidden border-y-[4px] border-ink">
+  <div class="absolute inset-0 grid-bg"></div>
+  <div class="shape sq bg-brand" style="top:15%;left:10%;width:60px;height:60px"></div>
+  <div class="shape circle bg-mustard" style="bottom:15%;right:12%;width:70px;height:70px;animation-delay:-3s"></div>
+  <div class="relative max-w-4xl mx-auto px-6 text-center">
+    <div class="reveal"><span class="kicker">Hungry?</span></div>
+    <h2 class="reveal mt-5 font-display text-4xl lg:text-6xl uppercase">
+      Skip The Line.
+      <span class="block mt-3"><span class="hl hl-brand">Order Online.</span></span>
+    </h2>
+    <p class="reveal mt-6 text-cream/85 text-lg max-w-xl mx-auto font-medium">Pick up in 15 minutes or book local delivery. Your sandwich is a few clicks away.</p>
+    <div class="reveal mt-8 flex flex-wrap justify-center gap-3">
+      <a href="https://www.syossetdelitogo.com/" target="_blank" rel="noopener" class="btn btn-gold">Order Online Now</a>
+      <a href="tel:+15163648661" class="btn btn-mint">Call (516) 364-8661</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-brand-800 text-cream/80 pt-16 pb-8 border-t-[4px] border-ink">
+  <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-10 mb-12">
+    <div class="md:col-span-2">
+      <div class="flex items-center gap-3 mb-5">
+        <div class="w-12 h-12 rounded-xl bg-mustard text-ink flex items-center justify-center font-display text-xl border-[3px] border-ink">SD</div>
+        <div class="leading-tight">
+          <div class="font-display text-cream tracking-[.12em]">SYOSSET DELI</div>
+          <div class="font-sans font-bold text-[.7rem] uppercase tracking-widest text-cream/60 -mt-0.5">&amp; cafe</div>
+        </div>
+      </div>
+      <p class="max-w-sm text-sm leading-relaxed">A classic New York-style deli serving Syosset and the North Shore since 2015. Breakfast, lunch, and catering, six days a week.</p>
+      <div class="flex gap-3 mt-6">
+        <a href="https://www.instagram.com/syossetdeliny/" target="_blank" rel="noopener" aria-label="Instagram" class="w-11 h-11 rounded-full border border-cream/20 flex items-center justify-center hover:bg-mustard hover:text-ink hover:border-mustard transition cursor-pointer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="https://www.facebook.com/p/Syosset-Deli-Cafe-100077414680242/" target="_blank" rel="noopener" aria-label="Facebook" class="w-11 h-11 rounded-full border border-cream/20 flex items-center justify-center hover:bg-mustard hover:text-ink hover:border-mustard transition cursor-pointer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a href="https://www.yelp.com/biz/syosset-deli-syosset" target="_blank" rel="noopener" aria-label="Yelp" class="w-11 h-11 rounded-full border border-cream/20 flex items-center justify-center hover:bg-mustard hover:text-ink hover:border-mustard transition cursor-pointer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.16 12.594l-1.77-.570c-1.68-.543-1.16-3.035.64-2.824l4.17.484c.78.09 1.28.921 1.06 1.67l-1.07 3.65c-.31 1.07-1.86 1.09-2.21.03zM11.7 8.984L7.77 2.314c-.55-.93.09-2.15 1.17-2.22l5.57-.37c.95-.06 1.68.84 1.4 1.75l-1.71 5.71c-.43 1.41-2.25 1.7-2.5.8zM8.02 11.384l-5.1 1.13c-1.13.25-2.05-.87-1.6-1.94l2.14-5.09c.41-.98 1.69-1.17 2.37-.35l3.49 4.19c.69.82.21 1.82-.7 2.06zM8.56 19.624l3.14-3.18c.66-.67 1.77-.28 1.87.66l.51 4.64c.1.91-.82 1.59-1.67 1.24l-3.41-1.4c-.88-.36-.93-1.31-.44-1.96zM18.26 14.734l-5.42 1.79c-1.09.36-2.03-.89-1.36-1.82l2.94-4.11c.58-.81 1.86-.67 2.25.24l2.4 5.62c.25.57-.23 1.08-.81.28z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div>
+      <div class="font-display text-cream mb-4 tracking-widest text-sm">EXPLORE</div>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#story" class="hover:text-mustard ulink cursor-pointer">Our Story</a></li>
+        <li><a href="#menu" class="hover:text-mustard ulink cursor-pointer">Menu</a></li>
+        <li><a href="#gallery" class="hover:text-mustard ulink cursor-pointer">Gallery</a></li>
+        <li><a href="#catering" class="hover:text-mustard ulink cursor-pointer">Catering</a></li>
+        <li><a href="#visit" class="hover:text-mustard ulink cursor-pointer">Visit</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="font-display text-cream mb-4 tracking-widest text-sm">CONTACT</div>
+      <ul class="space-y-2 text-sm">
+        <li>6800 Jericho Turnpike</li>
+        <li>Syosset, NY 11791</li>
+        <li><a href="tel:+15163648661" class="hover:text-mustard">(516) 364-8661</a></li>
+        <li><a href="mailto:syossetdelicafe@gmail.com" class="hover:text-mustard break-all">syossetdelicafe@gmail.com</a></li>
+        <li><a href="https://www.syossetdelitogo.com/" target="_blank" rel="noopener" class="hover:text-mustard">Order Online →</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-6 pt-6 border-t border-cream/10 flex flex-col md:flex-row justify-between items-center gap-3 text-xs text-cream/50">
+    <div>© <span id="year"></span> Syosset Deli &amp; Cafe. All rights reserved.</div>
+    <div>Hand-stacked with love on Jericho Turnpike.</div>
+  </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+  // Preloader
+  window.addEventListener('load',()=>{
+    setTimeout(()=>document.getElementById('preload').classList.add('done'),400);
+  });
+
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach((e,i)=>{
+      if(e.isIntersecting){
+        setTimeout(()=>e.target.classList.add('in'), i*60);
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:.12, rootMargin:'0px 0px -60px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // 3D Tilt effect on hero cards
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!prefersReduced){
+    document.querySelectorAll('.tilt').forEach(card=>{
+      const scene = card.closest('.scene') || card.parentElement;
+      scene.addEventListener('mousemove',(e)=>{
+        const r = scene.getBoundingClientRect();
+        const x = (e.clientX - r.left)/r.width - .5;
+        const y = (e.clientY - r.top)/r.height - .5;
+        card.style.transform = `rotateY(${x*12}deg) rotateX(${-y*10}deg) translateZ(0)`;
+      });
+      scene.addEventListener('mouseleave',()=>{
+        card.style.transform = 'rotateY(0) rotateX(0)';
+      });
+    });
+
+    // GSAP parallax on hero blobs
+    if(window.gsap && window.ScrollTrigger){
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.utils.toArray('.shape').forEach((b,i)=>{
+        gsap.to(b,{
+          yPercent:(i%2===0?-50:50),
+          rotate:(i%2===0?15:-15),
+          ease:'none',
+          scrollTrigger:{trigger:b.closest('section'),start:'top bottom',end:'bottom top',scrub:true}
+        });
+      });
+    }
+  }
+
+  // Swipers
+  new Swiper('.menu-swiper',{
+    slidesPerView:1.1, spaceBetween:20, grabCursor:true, centeredSlides:false,
+    pagination:{el:'.menu-swiper .swiper-pagination',clickable:true},
+    breakpoints:{640:{slidesPerView:2.1,spaceBetween:24},1024:{slidesPerView:3,spaceBetween:28}}
+  });
+  new Swiper('.gallery-swiper',{
+    slidesPerView:1.2, spaceBetween:18, grabCursor:true, loop:true,
+    autoplay:{delay:3500,disableOnInteraction:false},
+    breakpoints:{640:{slidesPerView:2,spaceBetween:20},1024:{slidesPerView:3,spaceBetween:24}}
+  });
+  new Swiper('.reviews-swiper',{
+    slidesPerView:1, grabCursor:true, loop:true, effect:'fade', fadeEffect:{crossFade:true},
+    autoplay:{delay:6000,disableOnInteraction:false},
+    pagination:{el:'.reviews-swiper .swiper-pagination',clickable:true}
+  });
+
+  // Form — client-side "sent" state (no backend wired)
+  document.getElementById('cateringForm').addEventListener('submit',(e)=>{
+    e.preventDefault();
+    const f = e.currentTarget;
+    if(!f.checkValidity()){ f.reportValidity(); return; }
+    document.getElementById('formOk').classList.remove('hidden');
+    f.querySelectorAll('input,textarea,button').forEach(el=>el.setAttribute('disabled','disabled'));
+    // TODO: wire to email provider / Formspree / EmailJS
+  });
+
+  // Smooth anchor offset for floating nav
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click',(e)=>{
+      const id = a.getAttribute('href');
+      if(id.length>1){
+        const t = document.querySelector(id);
+        if(t){ e.preventDefault(); window.scrollTo({top:t.offsetTop-90,behavior:'smooth'}); }
+      }
+    });
+  });
+</script>
+</body>
+</html>
